@@ -155,6 +155,14 @@
   .evidence-body{margin-top:10px; padding:12px 14px; background:var(--bg-alt); border-radius:8px;}
   .evidence-body p{font-size:13px; line-height:1.55; color:var(--text);}
   .evidence-body a{display:inline-block; margin-top:8px; font-size:12.5px; font-weight:600;}
+  .faq-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:26px;}
+  .faq-item{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px;}
+  .faq-item summary{cursor:pointer; list-style:none; font-weight:600; font-size:15px; color:var(--text); display:flex; justify-content:space-between; gap:12px;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:'+'; color:var(--accent); font-size:18px; line-height:1; transition:transform .2s ease;}
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item p{margin-top:10px; font-size:14px; line-height:1.6; color:var(--text-dim);}
+  @media (max-width:760px){ .faq-list{grid-template-columns:1fr;} }
   .tools-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;}
   .tool{
     background:rgba(95,176,255,0.08); border:1px solid rgba(95,176,255,0.25);
@@ -265,6 +273,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="field-notes.html">Field Notes</a></li>
+      <li><a href="#faq">Quick Answers</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -447,7 +456,7 @@
           <li>Took TVS Jupiter 125 suspension through PPAP to SOP, then ramped capacity to <b>700 units/day</b> as demand tripled, holding quality below 50 PPM</li>
           <li>Handled MRP for OEM programs from delivery schedules received over EDI, planning materials for ramp-up and daily supply</li>
           <li>Served as primary contact for OEM clients, managing product development cycles, quality oversight, commercial discussions, and daily supply flow</li>
-          <li>Orchestrated cross-functional collaboration for new projects to fulfill QCDDM objectives, facilitating stakeholder alignment across engineering, quality, and supply chain teams</li>
+          <li>Coordinated engineering, quality and supply chain on new projects to meet QCDDM targets</li>
           <li>Managed engineering changes, BOM release and document control in PTC Windchill integrated with SAP</li>
         </ul>
 
@@ -532,6 +541,50 @@
         <p class="lede" style="margin-top:10px;">Short accounts of how specific NPI, launch and program problems were addressed, including the decisions, trade-offs, and results.</p>
       </div>
       <a class="field-notes-link" href="field-notes.html">Read the case files →</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">For Recruiters</div>
+      <h2>Quick Answers</h2>
+      <p class="lede" style="margin-top:10px;">The questions most first calls start with, answered up front.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Can you work in Germany?</summary>
+        <p>Yes. I live in Munich on the Germany Opportunity Card (Chancenkarte, §20a AufenthG). With a qualifying job offer I can switch to an EU Blue Card; German employers need no sponsor licence to hire me.</p>
+      </details>
+      <details class="faq-item" open>
+        <summary>What is your German level?</summary>
+        <p>A1, and I am actively improving it. English is my working language and I am fluent in it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where can you work?</summary>
+        <p>Based in Munich and open to relocation anywhere in Germany or Europe. Fully on-site or hybrid both work for me.</p>
+      </details>
+      <details class="faq-item">
+        <summary>When can you start?</summary>
+        <p>Within 2–3 weeks of signing.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which roles are you looking for?</summary>
+        <p>NPI and industrialization, product launch and ramp-up, supplier development and quality, and program management in manufacturing.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which contract types?</summary>
+        <p>Permanent roles preferred. I am also open to fixed-term contracts and employee leasing (ANÜ) for the right role.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which industries do you know?</summary>
+        <p>Automotive (two-wheeler and passenger-car OEMs, Tier-1 suppliers), industrial engines and marine (MTU, Wärtsilä, Caterpillar), commercial vehicles (Scania, Volvo CE, Daimler) and a Honeywell NPI portfolio.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I reach you?</summary>
+        <p>Email <a href="mailto:sreejithmohanakumaran2k10@gmail.com" onclick="return openMail('sreejithmohanakumaran2k10@gmail.com');">sreejithmohanakumaran2k10@gmail.com</a> or call +49 170 6693662. I usually reply the same day.</p>
+      </details>
     </div>
   </div>
 </section>
