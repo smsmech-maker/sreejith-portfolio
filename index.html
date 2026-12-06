@@ -258,6 +258,48 @@
     .grid-2{grid-template-columns:1fr;}
     .job-head{flex-direction:column; gap:2px;}
   }
+
+  /* two-column career timeline: dates left, details right */
+  .tl{position:relative; margin-top:24px;}
+  .tl::before{content:''; position:absolute; left:190px; top:10px; bottom:10px; width:2px; background:linear-gradient(var(--accent), var(--border));}
+  .tl-row{display:grid; grid-template-columns:170px 1fr; column-gap:40px; position:relative; margin-bottom:26px;}
+  .tl-row:last-child{margin-bottom:0;}
+  .tl-row::before{content:''; position:absolute; left:183px; top:22px; width:16px; height:16px; border-radius:50%; background:var(--bg); border:3px solid var(--accent); box-sizing:border-box;}
+  .tl-row[id]{scroll-margin-top:92px;}
+  .tl-date{text-align:right; padding-top:16px;}
+  .tl-years{display:block; font-family:Georgia,'Times New Roman',serif; font-size:21px; font-weight:700; color:var(--text); line-height:1.2;}
+  .tl-months{display:block; margin-top:4px; font-size:12.5px; font-weight:600; color:var(--text-dim);}
+  .tl-card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 22px; box-shadow:0 2px 10px rgba(36,40,34,.04); transition:background-color .25s ease, box-shadow .25s ease;}
+  .tl-row[id]:target .tl-card{background:rgba(63,143,111,.09); box-shadow:0 0 0 2px rgba(63,143,111,.32), 0 8px 24px rgba(36,40,34,.08);}
+  .tl-company{font-size:19px; font-weight:700; color:var(--accent-2);}
+  .tl-role{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 12px; margin-top:4px;}
+  .tl-role + .tl-role, ul + .tl-role, .tl-more + .tl-role{margin-top:16px; padding-top:14px; border-top:1px dashed var(--border);}
+  .tl-title{font-size:16.5px; font-weight:700; color:var(--text);}
+  .tl-role-date{font-size:12.5px; font-weight:600; color:var(--text-dim); white-space:nowrap;}
+  .tl-card ul{margin-top:10px; padding-left:20px;}
+  .tl-card li{margin-bottom:7px; font-size:14.6px; color:var(--text-dim);}
+  .tl-card li:last-child{margin-bottom:0;}
+  .tl-card li b{color:var(--text); font-weight:600;}
+  .tl-early{display:grid; gap:12px; margin-top:10px;}
+  .tl-early-item .tl-title{font-size:15.5px;}
+  .tl-early-item .co{font-size:13px; font-weight:600; color:var(--accent-2); margin-top:2px;}
+  .tl-early-item p{font-size:14.2px; color:var(--text-dim); margin-top:4px;}
+  .tl-more{margin-top:10px;}
+  .tl-more summary{display:inline-flex; align-items:center; gap:6px; cursor:pointer; list-style:none; font-size:13px; font-weight:600; color:var(--accent-2); padding:5px 12px; border:1px solid var(--border); border-radius:999px; background:var(--bg); user-select:none;}
+  .tl-more summary::-webkit-details-marker{display:none;}
+  .tl-more summary::after{content:'▾'; font-size:11px; transition:transform .2s;}
+  .tl-more[open] summary::after{transform:rotate(180deg);}
+  .tl-more summary:hover{border-color:var(--accent-2);}
+  .tl-more .close-t{display:none;} .tl-more[open] .open-t{display:none;} .tl-more[open] .close-t{display:inline;}
+  .tl-more ul{margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);}
+  @media print{.tl-more ul{display:block!important}}
+  @media (max-width:760px){
+    .tl::before{left:7px;}
+    .tl-row{grid-template-columns:1fr; padding-left:30px;}
+    .tl-row::before{left:0; top:4px;}
+    .tl-date{text-align:left; padding-top:0; margin-bottom:8px;}
+    .tl-years{font-size:18px;}
+  }
 </style>
 </head>
 <body>
@@ -368,7 +410,7 @@
       </div>
       <div class="skill-card">
         <h4>Change Management &amp; Business Continuity</h4>
-        <p>Led PMO continuity, knowledge transfer, user adoption, and the Accolade-to-Planisware migration through a corporate carve-out with zero disruption across live projects.</p>
+        <p>Led PMO continuity, knowledge transfer, user adoption, and the Accolade-to-Planisware migration through a corporate carve-out across live projects.</p>
         <details class="evidence">
           <summary>View supporting example</summary>
           <div class="evidence-body"><p>Migrated portfolio records, PMO documentation, reporting processes, and user workflows while project delivery continued.</p><a href="case-file-03.html">Read Field Report 03 →</a></div>
@@ -410,91 +452,144 @@
       <h2>Career Timeline</h2>
     </div>
 
-    <div class="timeline">
+    <div class="tl">
 
-      <div class="job">
-        <div class="job-head">
-          <div><span class="job-title">Lead, PMO (NPI Program Governance)</span> — <span class="job-company">Tech Mahindra (Honeywell Account)</span></div>
-          <div class="job-date">May 2023 – July 2026</div>
+      <div class="tl-row">
+        <div class="tl-date"><span class="tl-years">2023 – 2026</span><span class="tl-months">May 2023 – Jul 2026</span></div>
+        <div class="tl-card">
+          <div class="tl-company">Tech Mahindra · Honeywell Account</div>
+          <div class="tl-role"><span class="tl-title">Lead, PMO (NPI Program Governance)</span></div>
+          <ul>
+            <li>Ran NPI stage-gate governance for a <b>104-project</b> portfolio, tracking milestones, investment and risks across Engineering, Supply Chain and Finance</li>
+            <li>Kept governance running through the carve-out into <b>Solstice Advanced Materials</b> and led the Planisware migration of <b>88 live and 200+ historical projects</b></li>
+            <li>Built AOP dashboards for fund, kill and scale decisions, cutting planned spend from <b>$108M to below $102M</b></li>
+          </ul>
+          <details class="tl-more">
+            <summary><span class="open-t">Show all achievements (+5)</span><span class="close-t">Show less</span></summary>
+            <ul>
+              <li>Built baselined schedules in MS Project, tracking critical path and milestones, managing changes under formal change control and reporting schedule and cost status to management</li>
+              <li>Owned system-requirements documentation, data integrity and user training for the Planisware migration, covering stage-gates, investment, expenses, 5/10-year revenue and P&amp;L</li>
+              <li>Automated Power BI revenue reporting, built a VBA macro for tracker alerts, and reconciled revenue, margin and spend monthly with Finance, using Copilot to flag gaps in system records</li>
+              <li>Established the Honeywell PMO Process Site in Confluence as the single reference for processes, templates and governance standards, and led its migration to Solstice during the carve-out</li>
+              <li>Consolidated monthly NPI and program-status reports on expenditure, risks and actions, coordinated SKU submissions, and reviewed team deliverables before release to management</li>
+            </ul>
+          </details>
         </div>
-        <ul>
-          <li>Ran NPI stage-gate governance for a 104-project portfolio and led PMO continuity through Honeywell Advanced Materials' carve-out into <b>Solstice Advanced Materials</b>, maintaining governance and reporting across all live projects</li>
-          <li>Managed the end-to-end migration of project and portfolio records from Accolade to Planisware, preserving data integrity with zero project disruption and leading user training</li>
-          
-          <li>Validated planned project expense against the Annual Operating Plan and developed a management dashboard supporting project-funding and prioritization decisions</li>
-        </ul>
       </div>
 
-      <div class="job" id="job-unominda">
-        <div class="job-head">
-          <div><span class="job-title">Deputy Manager, New Product Control (NPD &amp; Program Management)</span> — <span class="job-company">UnoMinda Limited</span></div>
-          <div class="job-date">Jan 2022 – Apr 2023</div>
+      <div class="tl-row" id="job-unominda">
+        <div class="tl-date"><span class="tl-years">2022 – 2023</span><span class="tl-months">Jan 2022 – Apr 2023</span></div>
+        <div class="tl-card">
+          <div class="tl-company">UnoMinda Limited</div>
+          <div class="tl-role"><span class="tl-title">Deputy Manager / Lead NPC (NPD &amp; Program Management)</span></div>
+          <ul>
+            <li>As NPD Head of Department, built the PMO and APQP gate governance and led <b>4 direct reports and 8 matrix contributors</b>, including hiring and reviews</li>
+            <li>Managed <b>64+ projects</b> from nomination to series production: <b>15 serial launches in 16 months</b>, over 90% on target and a 12% margin gain in FY22–23</li>
+            <li>Led the sourcing team on a dotted line, steering supplier selection for PCBs, harnesses and sensors</li>
+            <li>Delivered handlebar switch programs with PCBs, harnesses and embedded software, taking the TVS Ronin into series production at <b>200 units/day</b></li>
+            <li>Led BMW CE&nbsp;02 switch qualification and validation, closing <b>30+ issues</b> to sign-off in 3 months</li>
+          </ul>
+          <details class="tl-more">
+            <summary><span class="open-t">Show all achievements (+10)</span><span class="close-t">Show less</span></summary>
+            <ul>
+              <li>Visited customers weekly for technical and commercial discussions, presented at customer design reviews, and picked up project updates and new project enquiries</li>
+              <li>Ran the weekly project meetings, recorded minutes and action items and followed them to closure; pushed department heads for engineering hours, tooling capacity and trial slots</li>
+              <li>Took semiconductor switches for the electric TVS iQube to the first T2 sample lot and BMW CE&nbsp;02 to first pilot lot, coordinating ~10 engineers and 5+ suppliers</li>
+              <li>Delivered urgent prototype samples of handlebar child parts for the TVS Apache RTR 200: machined and 3D-printed parts, plus one sand-cast part to cut machining cost and time</li>
+              <li>Held APQP stage-gate reviews in an IATF 16949 environment, aligning engineering, quality, manufacturing and suppliers on PFMEA, validation, PPAP, pilot builds and production readiness; applied VDA 6.3 on BMW projects</li>
+              <li>Conducted trial runs on all assembly fixtures and validation campaigns on switch and handlebar assemblies, plus vehicle fitment trials, achieving over 85% First Time Right</li>
+              <li>Introduced Zoho Projects as the division standard, tracking tasks on Kanban boards</li>
+              <li>Managed RoHS and REACH material declarations for switch and PCB assemblies</li>
+              <li>Used SAP PP for BOM, shortage and materials planning through ramp-up and series supply</li>
+              <li>Ran lessons-learned reviews on all projects</li>
+            </ul>
+          </details>
         </div>
-        <ul>
-          <li>As NPD Head of Department at Hosur, led 4 direct reports and 8 matrix contributors for TVS Motor and Ather Energy, including hiring and performance reviews</li>
-          <li>Led the sourcing team on a dotted line, influencing supplier selection for PCBs, wiring harnesses and sensors</li>
-          <li>Delivered handlebar switch programs with PCBs, wiring harnesses and embedded software, taking the TVS Ronin into series production at 200 units/day</li>
-          <li>Led qualification and validation on BMW CE&nbsp;02 switches, closing 30+ issues to customer sign-off in 3 months</li>
-          <li>Defined APQP gate criteria and project-selection frameworks, chairing evidence-based reviews against QCDDM benchmarks and escalating delivery risks</li>
-          <li>Managed resource allocation, capacity, cost, and delivery across a 64+ project portfolio, sustaining over 90% success with 15 projects launched into serial production</li>
-          <li>Delivered a 12% profit-margin improvement in FY22–23 through portfolio prioritization, cost control, and structured gate decisions</li>
-        </ul>
       </div>
 
-      <div class="job" id="job-gabriel">
-        <div class="job-head">
-          <div class="job-company-main">Gabriel India Limited</div>
-          <div class="job-date">Oct 2016 – Dec 2021</div>
+      <div class="tl-row" id="job-gabriel">
+        <div class="tl-date"><span class="tl-years">2016 – 2021</span><span class="tl-months">Oct 2016 – Dec 2021</span></div>
+        <div class="tl-card">
+          <div class="tl-company">Gabriel India Limited</div>
+          <div class="tl-role"><span class="tl-title">Senior Engineer, Key Account Management</span><span class="tl-role-date">Jan 2020 – Dec 2021</span></div>
+          <ul>
+            <li>Managed Mahindra Two Wheelers and Ather Energy programs from RFQ and product costing to handover</li>
+            <li>Took TVS Jupiter 125 suspension through PPAP to SOP, then ramped to <b>700 units/day</b> as demand tripled, holding quality <b>below 50 PPM</b></li>
+            <li>Handled MRP from OEM schedules received over EDI, planning materials for ramp-up and supply</li>
+          </ul>
+          <details class="tl-more">
+            <summary><span class="open-t">Show all achievements (+10)</span><span class="close-t">Show less</span></summary>
+            <ul>
+              <li>Tracked 20+ quotations in Salesforce, from full product costing (child parts, assembly, testing, tooling) through order receipt and project planning</li>
+              <li>Visited customer plants weekly for technical and commercial discussions and design reviews</li>
+              <li>Ran projects in a hybrid model: iterative (Agile) design loops up to design release, then stage-gate (Waterfall) execution through PPAP to SOP, using Kanban to track tasks</li>
+              <li>Tracked and projected tooling and prototype costs (NRE) per project on own initiative, beyond the required reporting, and presented them in monthly management reviews</li>
+              <li>Ran weekly project reviews with engineering, quality, production and suppliers, tracked action items to closure, and secured trial slots and tooling capacity from department heads</li>
+              <li>Jupiter 125 demand rose from 200 to 600/day and peaked at 130,000 a year, with quality held below 50 PPM against a 100 PPM customer target</li>
+              <li>Owned suspension projects for Jawa 350 Classic, Jawa Perak, Yezdi Adventure and Scrambler, and Royal Enfield Interceptor 650 and Himalayan through to production, including the full DVP: 20,000-cycle durability, pressure, leak and salt-spray tests</li>
+              <li>Established an anodizing process with the team for critical Royal Enfield parts (housings, canisters, eyelets, adjuster nuts), meeting quality requirements at about 1,000 parts a day</li>
+              <li>Remained the customer&#x27;s primary contact after launch, handling order fulfillment, daily supply, returns and replacements, account revenue, complaint tracking and field replacement actions on Ather and Royal Enfield</li>
+              <li>Aligned engineering, quality, supply chain and suppliers on changes and corrective actions; used PTC Windchill for ECRs, BOM release and document control, and tracked PLM–SAP releases</li>
+            </ul>
+          </details>
+          <div class="tl-role"><span class="tl-title">Senior Engineer, Strategic Sourcing</span><span class="tl-role-date">Oct 2016 – Jan 2020</span></div>
+          <ul>
+            <li>Led <b>make-or-buy analyses and TCO evaluations</b> for every outsourced component, then supplier selection, qualification, PPAP and ramp-up</li>
+            <li>Executed a localization and dual-sourcing strategy, re-sourcing China parts to India on <b>~15 products</b></li>
+            <li>Raised supplier First Time Right from <b>65% to 87%</b> through KPI reviews, VDA 6.3 audits and 8D</li>
+            <li>Spent two months at a forging supplier for the Royal Enfield Interceptor 650, reaching <b>300 pairs/day</b></li>
+            <li>Cut part cost <b>15%</b> (≈ INR 2.5 million saved) on a high-volume product through zero-based costing</li>
+          </ul>
+          <details class="tl-more">
+            <summary><span class="open-t">Show all achievements (+10)</span><span class="close-t">Show less</span></summary>
+            <ul>
+              <li>Prepared the make-or-buy sheet and ran feasibility, cost and capacity reviews after design release, using SAP MM for PRs, POs and vendors</li>
+              <li>Handled MRP for outsourced components, matching supplier deliveries to production demand</li>
+              <li>Evaluated supplier quotations, negotiated component and tooling costs and managed contract sign-off for domestic and China-based suppliers, including imports, freight and customs; reconciled BOM and process costs with Finance</li>
+              <li>Validated and approved supplier tooling investments from INR 100,000 to 2.5 million per tool before release for production</li>
+              <li>Expanded and rationalized the supply base: added and qualified new suppliers for castings, forgings, sheet-metal and spring parts, and consolidated vendors to concentrate volume</li>
+              <li>Localized critical parts with supplier plants or warehouses near the factory for JIT, moving ~15 products via tri-party knowledge-transfer meetings</li>
+              <li>Planned production parts and optimized inventory in-house and at suppliers with JIT and Kanban, reducing obsolescence, and worked with VMI and consignment stock</li>
+              <li>Led supplier process audits (VDA 6.3) and tracked supplier performance on monthly scorecards (PPM, delivery, quality ratings), driving corrective action plans to closure; kept NPD rejection below 10%</li>
+              <li>Stabilized Royal Enfield Interceptor 650 child-component supply, raising vendor productivity 15% with VA/VE and Value Stream Mapping</li>
+              <li>Proposed a ~20 g weight cut on an aluminum die-cast part worth INR 300,000 a year</li>
+            </ul>
+          </details>
         </div>
-
-        <div class="job-role-head">
-          <span class="job-title">Senior Engineer, Key Account Management</span>
-          <span class="job-role-date">Jan 2020 – Dec 2021</span>
-        </div>
-        <ul>
-          <li>Managed OEM programs for Mahindra Two Wheelers and Ather Energy from RFQ, risk analysis and full product costing to milestones and production handover</li>
-          <li>Took TVS Jupiter 125 suspension through PPAP to SOP, then ramped capacity to <b>700 units/day</b> as demand tripled, holding quality below 50 PPM</li>
-          <li>Handled MRP for OEM programs from delivery schedules received over EDI, planning materials for ramp-up and daily supply</li>
-          <li>Served as primary contact for OEM clients, managing product development cycles, quality oversight, commercial discussions, and daily supply flow</li>
-          <li>Coordinated engineering, quality and supply chain on new projects to meet QCDDM targets</li>
-          <li>Managed engineering changes, BOM release and document control in PTC Windchill integrated with SAP</li>
-        </ul>
-
-        <div class="job-role-head">
-          <span class="job-title">Senior Engineer, Strategic Sourcing</span>
-          <span class="job-role-date">Oct 2016 – Jan 2020</span>
-        </div>
-        <ul>
-          <li>Led make-or-buy analyses and TCO evaluations for every outsourced component, then supplier selection, qualification, PPAP and ramp-up</li>
-          <li>Executed a localization and dual-sourcing strategy, re-sourcing China parts to India to cut single-source dependency and lead time on ~15 products</li>
-          <li>Managed end-to-end sourcing: feasibility assessments, cost finalization, capacity reviews, and vendor onboarding (domestic and China-based)</li>
-          <li>Onboarded and scaled an aluminum forging supplier, achieving 90% quality and delivery efficiency at competitive cost</li>
-          <li>Improved FTR performance from 65% to 87% and reduced rejection rates on new products below 10%</li>
-          <li>Designed and implemented manufacturing process improvements via VA/VE and ZBC initiatives; increased vendor productivity 15% through Value Stream Mapping (VSM)</li>
-        </ul>
       </div>
 
-      <div class="job">
-        <div class="job-head">
-          <div><span class="job-title">Early Career</span> — <span class="job-company">Engineering, NPD &amp; Process Design Foundations</span></div>
-          <div class="job-date">2010 – 2016</div>
-        </div>
-        <div class="early-list">
-          <div class="early-item">
-            <div class="role">Senior Engineer, Manufacturing Engineering (NPD In-charge)</div>
-            <div class="co">Rane Engine Valve Limited · 2014–2016</div>
-            <p>Headed NPD for large engine valves for MTU, Wärtsilä and Caterpillar, setting up a complete production line from feasibility and tooling to commissioning. Redesigned process controls for an underperforming valve line, cutting EN52 rejection from 80% to 15% and raising output to 110 units/shift, for clients including MTU Friedrichshafen (Rolls-Royce Power Systems)</p>
+      <div class="tl-row">
+        <div class="tl-date"><span class="tl-years">2010 – 2016</span><span class="tl-months">Early career</span></div>
+        <div class="tl-card">
+          <div class="tl-company">Engineering, NPD &amp; Process Foundations</div>
+          <div class="tl-early">
+            <div class="tl-early-item">
+              <div class="tl-title">Senior Engineer, Manufacturing Engineering (NPD In-charge)</div>
+              <div class="co">Rane Engine Valve Limited · 2014–2016</div>
+              <p>Headed NPD for large engine valves for MTU, Wärtsilä and Caterpillar, setting up a complete production line; cut PTA-welding rejection on EN52 valves from <b>80% to 15%</b> and raised output to 110 units/shift</p>
+            </div>
+            <div class="tl-early-item">
+              <div class="tl-title">NPD Engineer</div>
+              <div class="co">Nash Industries (I) Pvt. Ltd. · 2012–2014</div>
+              <p>Owned stamped-part development for Scania, Volvo CE and Daimler India from PFMEA and Control Plans through PPAP to zero-rejection production</p>
+            </div>
+            <div class="tl-early-item">
+              <div class="tl-title">Senior Engineer (NPD)</div>
+              <div class="co">Digh Vijay Plastics and Allied Products (P) Ltd. · 2010–2012</div>
+              <p>Owned development of chassis parts for Ashok Leyland and Daimler India, from BOM, process planning and engineering-change control to PPAP</p>
+            </div>
           </div>
-          <div class="early-item">
-            <div class="role">NPD Engineer</div>
-            <div class="co">Nash Industries (I) Pvt. Ltd. · 2012–2014</div>
-            <p>Owned stamped-part development for Scania, Volvo CE and Daimler India from PFMEA and Control Plans through PPAP to zero-rejection production</p>
-          </div>
-          <div class="early-item">
-            <div class="role">Senior Engineer</div>
-            <div class="co">Digh Vijay Plastics and Allied Products (P) Ltd. · 2010–2012</div>
-            <p>Managed BOM, ECN, process planning, vendor development, and product costing across multiple lines</p>
-          </div>
+          <details style="margin-top:12px" class="tl-more">
+            <summary><span class="open-t">Show more detail (+6)</span><span class="close-t">Show less</span></summary>
+            <ul>
+              <li>Rane: built the line from drawing review, feasibility and tooling to commissioning and trial runs, including an induction-hardening system, for MTU Friedrichshafen (Rolls-Royce Power Systems), Wärtsilä, Caterpillar, BEML and Indian Railways</li>
+              <li>Rane: prepared PPAPs, applied VDA 6.3 on Daimler projects and personally ran MPI and ultrasonic testing</li>
+              <li>Rane: as the line&#x27;s process engineer, wrote 250+ Control Plans plus work instructions and SOPs; the shop floor ran entirely on them</li>
+              <li>Nash: applied SPC, used AutoCAD/SolidWorks and represented NPD in customer and ISO 9001 audits</li>
+              <li>Digh Vijay: wrote Control Plans, work instructions and SOPs for press (stamping) and fabrication processes, and worked on press tools and dies</li>
+              <li>Digh Vijay: handled product costing, customer cost negotiations and vendor development</li>
+            </ul>
+          </details>
         </div>
       </div>
 
